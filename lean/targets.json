@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001233-9580-GohEntropicGlibichukKonyaginLemma",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there an integer $k\\ge 3$ such that, for every prime $p$ and every random variable $X$ taking values in $\\mathbb{F}_p$, the following inequality holds for mutually independent copies $X_1,\\ldots,X_k,X'_1,\\ldots,X'_k$ of $X$?\n\n$$\nH\\left(\\sum_{i=1}^{k} X_iX'_i\\right)\\ge \\min\\bigl(2H(X),\\log_2 p\\bigr)-1.\n$$\n\nHere $H$ denotes Shannon entropy in bits and the sum and products are computed in $\\mathbb{F}_p$. Prove or disprove the assertion.",
+          "title": "Goh’s entropic Glibichuk–Konyagin lemma conjecture (Conjecture 15)",
+          "value": "This conjecture asks whether a bounded number of independent products suffices to force entropy growth in every prime field. The paper uses it as a proposed route to its entropic Bourgain–Katz–Tao conjecture (Conjecture 14)."
+        },
+        "zh": {
+          "statement": "是否存在整数 $k\\ge 3$，使得对每个素数 $p$ 以及每个取值于 $\\mathbb{F}_p$ 的随机变量 $X$，其相互独立的同分布副本 $X_1,\\ldots,X_k,X'_1,\\ldots,X'_k$ 恒满足下列不等式？\n\n$$\nH\\left(\\sum_{i=1}^{k} X_iX'_i\\right)\\ge \\min\\bigl(2H(X),\\log_2 p\\bigr)-1.\n$$\n\n其中 $H$ 为以比特计的 Shannon 熵，求和与乘积均在 $\\mathbb{F}_p$ 中进行。证明或否证该命题。",
+          "title": "Goh 的熵版 Glibichuk–Konyagin 引理猜想（猜想 15）",
+          "value": "此猜想询问在任意素数域中，固定数目的独立乘积之和能否保证熵的增长。原论文将它作为推导熵版 Bourgain–Katz–Tao 猜想（猜想 14）的途径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel K. Goh"
+        ],
+        "locator": "§6, Conjecture 15, equation (89), arXiv PDF p. 23. The binary logarithm convention is in §2, p. 4, immediately before Proposition F.",
+        "path": "README.md",
+        "prior_credit": "Marcel K. Goh posed Conjecture 15 in the cited paper. TrureTuring records a formal refutation of the complete conjecture in D5.S3.Entropy.GohGlibichukKonyagin.Result.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "5752f7bdcce46c9abd9416b147223eb8176c9b83",
+        "sha256": "0cfbb9d82fb8594786228ec4a8faa63215d2f50e0bd5ca3be8419b7eae5cbd61"
+      },
+      "state": "preparing",
+      "target_digest": "2f047286c93305f7d12003d5f62e70034e41af6a88f145a0dec27e2edb0a0513"
+    }
+  }
 }
