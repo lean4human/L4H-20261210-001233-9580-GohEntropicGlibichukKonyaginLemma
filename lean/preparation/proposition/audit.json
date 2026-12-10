@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint k = 3 is included alongside every larger integer.",
+      "clause": "uniform-k",
+      "conclusion": "The witness determines the common number of independent products used in the entropy bound.",
+      "definitions": "A natural number with 3 ≤ k represents exactly the integers allowed by the source threshold.",
+      "dependencies": "The witness and threshold use the ordinary natural numbers and comparison in Lean.",
+      "hypotheses": "The inequality 3 ≤ k is imposed before any prime or distribution is chosen.",
+      "nonvacuity": "The witness domain contains 3, and the two universal domains contain primes and probability laws.",
+      "quantifiers": "One existential witness k precedes both universal binders, so the same k must work for every prime and law.",
+      "scope_and_credit": "Goh specifies k ≥ 3 in PDF page 23 and records k = 3 for the classical lemma in the following paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest prime p = 2 is included, and all primes may have a mass at the field element zero.",
+      "clause": "prime-field",
+      "conclusion": "Multiplication and addition in the output law use the field attached to that same prime.",
+      "definitions": "For a prime p, ZMod p is the field F_p, and the local Fact packages the proof of primality.",
+      "dependencies": "Mathlib provides ZMod and the prime instance used to interpret field operations.",
+      "hypotheses": "Primality is the full restriction on p. The source permits every value of the full field, including zero.",
+      "nonvacuity": "For p = 2 the point mass at zero is a legal input with the required prime field operations.",
+      "quantifiers": "After k is chosen, the proposition ranges over each natural prime and then the laws on its field.",
+      "scope_and_credit": "The full field belongs to Conjecture 15 on PDF page 23. Conjecture 14 on page 22 specifies F_p^* and an entropy window.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Masses of zero and one, unequal weights, and laws supported on a proper subset of the field are admitted.",
+      "clause": "probability-law",
+      "conclusion": "The lower bound applies to the entropy of each law permitted by these two conditions.",
+      "definitions": "A finite law is represented by one real mass at each field element with total mass one.",
+      "dependencies": "The probability sum is Mathlib’s finite sum over the elements of ZMod p.",
+      "hypotheses": "Every individual mass is at most one because all weights are nonnegative and their sum is one.",
+      "nonvacuity": "Assigning probability one at a selected field element yields a normalized law for every prime.",
+      "quantifiers": "For each fixed prime, μ ranges over all real-valued weight functions satisfying the law conditions.",
+      "scope_and_credit": "Goh’s arbitrary field-valued random variable on PDF page 23 allows these masses. The README states the probability conditions explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin k indexes the k terms starting at zero, which reindexes the source’s 1 through k without changing the sum.",
+      "clause": "independent-copies",
+      "conclusion": "The output law at z adds exactly the weights of outcomes for which the sum of paired products equals z.",
+      "definitions": "A product of 2k masses gives each joint outcome’s weight, and the pushforward adds weights on each output fiber.",
+      "dependencies": "The finite fiber sum is defined locally in Target.lean lines 5–7 and instantiated by the tuple map in lines 9–13.",
+      "hypotheses": "Each coordinate uses μ, and factoring the joint weights over all coordinates realizes their mutual independence.",
+      "nonvacuity": "For every admissible μ the product law has total mass one, and the pushforward preserves this mass.",
+      "quantifiers": "For each k and each law on the chosen field, the joint law ranges over pairs of k-tuples.",
+      "scope_and_credit": "PDF page 23 supplies the independent copies and paired products. The README and Lean spell out their joint law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.negMulLog contributes zero at a zero mass, which also gives entropy zero for a point mass.",
+      "clause": "bit-entropy",
+      "conclusion": "The two entropies in equation (89) and the subtractive constant are all measured in bits.",
+      "definitions": "The negative mass-times-log terms use natural logarithms. Dividing their sum by Real.log 2 gives entropy in bits.",
+      "dependencies": "The target uses Mathlib’s Real.negMulLog and Real.log and defines the conversion to bits locally.",
+      "hypotheses": "The normalized law and its finite pushforward supply probability weights for both entropy evaluations.",
+      "nonvacuity": "The sums are finite and the denominator log 2 is positive, so each admissible law yields a real entropy.",
+      "quantifiers": "The entropy definition applies to arbitrary finite laws on the chosen prime field and is used on input and output.",
+      "scope_and_credit": "Goh specifies binary normalization on PDF pages 3–4 and discusses the entropy formula on page 6. The README makes the finite sum explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum covers both branches at 2H(X) = log₂ p, and the lower bound permits equality.",
+      "clause": "entropy-bound",
+      "conclusion": "The displayed ≥ puts the output entropy first, while Lean’s ≤ places the same output entropy second.",
+      "definitions": "Lean writes the minimum of 2H(X) and log₂ p first, then subtracts one outside the minimum.",
+      "dependencies": "The comparison uses Mathlib’s real minimum and base-two logarithm with the locally defined sumLaw and Hbits.",
+      "hypotheses": "The lower bound is evaluated on the product pushforward for every law satisfying the stated prime and probability conditions.",
+      "nonvacuity": "A point mass gives input and output entropy zero and an instance of the bound 0 ≥ −1.",
+      "quantifiers": "The inequality is universal over p and μ after the existential choice of the common k.",
+      "scope_and_credit": "Equation (89) is Goh’s positive assertion. TrureTuring Result.result gives the negation of the complete quantified claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c787402171ae67a40e61bfb76c320fd8e1116ec5316d3826a2d84262c58f6e9",
+  "repository": "lean4human/L4H-20261210-001233-9580-GohEntropicGlibichukKonyaginLemma",
+  "reviewer_operation": "site-review-VlxTPxqWO4pFuVEBQ2bhMk9KB9mpgsRnd-VnOFTD8Os",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 15 in §6 of arXiv:2406.18798v4, PDF page 23, equation (89), has one existential k, all prime fields, arbitrary laws, mutually independent copies, and the bit entropy bound. The six audited clauses cover those quantifiers, the probability representation, the meaning of the copies, the binary convention of pages 3–4, and the comparison. On page 23, the nearby classical remark permits k = 3 in the classical version. The frozen README seeks either proof direction and Target.lean fixes the positive assertion.",
+  "source_digest": "0cfbb9d82fb8594786228ec4a8faa63215d2f50e0bd5ca3be8419b7eae5cbd61",
+  "target_id": "proposition"
+}

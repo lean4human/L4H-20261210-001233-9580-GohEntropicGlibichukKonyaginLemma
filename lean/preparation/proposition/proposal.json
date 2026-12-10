@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there an integer $k\\ge 3$ such that, for every prime $p$",
+      "id": "uniform-k",
+      "lean_fragment": "∃ k : ℕ, 3 ≤ k ∧ ∀ (p : ℕ) (_hp : p.Prime),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime $p$ and every random variable $X$ taking values in $\\mathbb{F}_p$",
+      "id": "prime-field",
+      "lean_fragment": "  ∃ k : ℕ, 3 ≤ k ∧ ∀ (p : ℕ) (_hp : p.Prime),\n    letI : Fact p.Prime := ⟨_hp⟩\n    ∀ μ : ZMod p → ℝ, (∀ a, 0 ≤ μ a) → (∑ a, μ a) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The law $\\mu:\\mathbb{F}_p\\to[0,1]$ is arbitrary, with $\\sum_{a\\in\\mathbb{F}_p}\\mu(a)=1$.",
+      "id": "probability-law",
+      "lean_fragment": "∀ μ : ZMod p → ℝ, (∀ a, 0 ≤ μ a) → (∑ a, μ a) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The joint law of the $2k$ copies is the product of their common law.",
+      "id": "independent-copies",
+      "lean_fragment": "  GohGlibichukKonyagin.pushforward\n    (fun v : (Fin n → ZMod p) × (Fin n → ZMod p) => ∑ i, v.1 i * v.2 i)\n    (fun v => ∏ i, μ (v.1 i) * μ (v.2 i)) z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any law $\\nu$ on $\\mathbb{F}_p$, $H(\\nu)=-\\sum_{a\\in\\mathbb{F}_p}\\nu(a)\\log_2\\nu(a)$, with $0\\log_2 0=0$.",
+      "id": "bit-entropy",
+      "lean_fragment": "(∑ a, Real.negMulLog (μ a)) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H\\left(\\sum_{i=1}^{k} X_iX'_i\\right)\\ge \\min\\bigl(2H(X),\\log_2 p\\bigr)-1.",
+      "id": "entropy-bound",
+      "lean_fragment": "      min (2 * GohGlibichukKonyagin.Hbits μ) (Real.logb 2 p) - 1 ≤\n        GohGlibichukKonyagin.Hbits (GohGlibichukKonyagin.sumLaw k μ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5752f7bdcce46c9abd9416b147223eb8176c9b83",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses all independent draws by a finite product law and pushes it through the sum-of-products map. This preserves the full positive conjecture and its entropy scale.",
+      "credit": "Marcel K. Goh posed Conjecture 15 in the paper at equation (89). TrureTuring supplies the formal refutation via D5.S3.Entropy.GohGlibichukKonyagin.Result.result.",
+      "motivation": "Goh asks whether a fixed number of independent products yield an entropy lower bound over every prime field. The paper proposes this conjecture as a route to Conjecture 14.",
+      "statement": "Is there an integer $k\\ge 3$ such that, for every prime $p$ and every random variable $X$ taking values in $\\mathbb{F}_p$, the following inequality holds for mutually independent copies $X_1,\\ldots,X_k,X'_1,\\ldots,X'_k$ of $X$?\n\n$$\nH\\left(\\sum_{i=1}^{k} X_iX'_i\\right)\\ge \\min\\bigl(2H(X),\\log_2 p\\bigr)-1.\n$$\n\nHere $H$ denotes Shannon entropy in bits and the sum and products are computed in $\\mathbb{F}_p$. Prove or disprove the assertion.",
+      "title": "Goh’s entropic Glibichuk–Konyagin lemma conjecture (Conjecture 15)"
+    },
+    "zh": {
+      "contribution": "Lean 用有限乘积分布表达独立抽样，再经乘积求和映射得到推前分布，从而保留完整猜想的量词和比特熵下界。",
+      "credit": "Marcel K. Goh 在论文公式 (89) 提出猜想 15。TrureTuring 的固定声明 D5.S3.Entropy.GohGlibichukKonyagin.Result.result 给出形式化否证。",
+      "motivation": "Goh 询问在任意素数域上，固定数目的独立乘积求和能否对所有分布保证相应的熵下界。论文提出用此猜想推导猜想 14。",
+      "statement": "是否存在整数 $k\\ge 3$，使得对每个素数 $p$ 以及每个取值于 $\\mathbb{F}_p$ 的随机变量 $X$，其相互独立的同分布副本 $X_1,\\ldots,X_k,X'_1,\\ldots,X'_k$ 恒满足下列不等式？\n\n$$\nH\\left(\\sum_{i=1}^{k} X_iX'_i\\right)\\ge \\min\\bigl(2H(X),\\log_2 p\\bigr)-1.\n$$\n\n其中 $H$ 为以比特计的 Shannon 熵，求和与乘积均在 $\\mathbb{F}_p$ 中进行。证明或否证该命题。",
+      "title": "Goh 的熵版 Glibichuk–Konyagin 引理猜想（猜想 15）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001233-9580-GohEntropicGlibichukKonyaginLemma",
+  "review_scope": {
+    "boundary_cases": "The endpoint k = 3 and the prime p = 2 are included, as are the field element zero and zero-probability atoms. Equality in the bound is permitted.",
+    "correspondence": {
+      "conclusion": "The output entropy is at least the minimum of twice the input entropy and the binary logarithm of p, with one bit subtracted.",
+      "correspondence": "The normalized masses and product pushforward represent the source distributions. Lean exchanges the operands and reverses the weak comparison symbol.",
+      "definitions": "Normalized real weights on ZMod p are the finite laws. The product weights and the finite pushforward define the sum law, and Hbits computes Shannon entropy in bits.",
+      "hypotheses": "The single k is at least 3, p ranges over all primes, and every probability law on the full field is allowed. The 2k copies are mutually independent and use the common law.",
+      "reviewer": "site-review-VlxTPxqWO4pFuVEBQ2bhMk9KB9mpgsRnd-VnOFTD8Os",
+      "scope": "This is the full prime-field Conjecture 15. The implication discussed for Conjecture 14 and the real-line Conjecture 18 give the coordinates of two separate targets.",
+      "source_statement": "The frozen statement presents Goh’s Conjecture 15 in §6, PDF page 23, equation (89), with the binary logarithm convention of page 4."
+    },
+    "dependencies": "The target obtains field arithmetic, finite sums and products, and real entropy primitives from Mathlib. The citing solution separately imports a fixed TrureTuring module.",
+    "domains": "The domains are the natural witness k, the natural prime p, its field ZMod p, and the real probability weights on this finite field.",
+    "nonvacuity": "For each prime and k ≥ 3, a probability law concentrated at zero gives admissible independent copies. Uniform and nonuniform laws also fit the domain.",
+    "preparer": "site-publication-5752f7bdcce46c9abd9416b147223eb8176c9b83",
+    "reviewer": "site-review-VlxTPxqWO4pFuVEBQ2bhMk9KB9mpgsRnd-VnOFTD8Os",
+    "source_sha256": "0cfbb9d82fb8594786228ec4a8faa63215d2f50e0bd5ca3be8419b7eae5cbd61",
+    "target_digest": "2f047286c93305f7d12003d5f62e70034e41af6a88f145a0dec27e2edb0a0513"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel K. Goh"
+    ],
+    "locator": "§6, Conjecture 15, equation (89), arXiv PDF p. 23. The binary logarithm convention is in §2, p. 4, immediately before Proposition F.",
+    "path": "README.md",
+    "prior_credit": "Marcel K. Goh posed Conjecture 15 in the cited paper. TrureTuring records a formal refutation of the complete conjecture in D5.S3.Entropy.GohGlibichukKonyagin.Result.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "5752f7bdcce46c9abd9416b147223eb8176c9b83",
+    "sha256": "0cfbb9d82fb8594786228ec4a8faa63215d2f50e0bd5ca3be8419b7eae5cbd61"
+  },
+  "source_digest": "0cfbb9d82fb8594786228ec4a8faa63215d2f50e0bd5ca3be8419b7eae5cbd61",
+  "sources": {
+    "README.md": {
+      "sha256": "0cfbb9d82fb8594786228ec4a8faa63215d2f50e0bd5ca3be8419b7eae5cbd61"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def GohGlibichukKonyagin.pushforward {X Y : Type*} [Fintype X]\n    (f : X → Y) (μ : X → ℝ) (y : Y) : ℝ :=\n  by classical exact ∑ x, if f x = y then μ x else 0\n\nnoncomputable def GohGlibichukKonyagin.sumLaw {p : ℕ} [Fact p.Prime]\n    (n : ℕ) (μ : ZMod p → ℝ) (z : ZMod p) : ℝ :=\n  GohGlibichukKonyagin.pushforward\n    (fun v : (Fin n → ZMod p) × (Fin n → ZMod p) => ∑ i, v.1 i * v.2 i)\n    (fun v => ∏ i, μ (v.1 i) * μ (v.2 i)) z\n\nnoncomputable def GohGlibichukKonyagin.Hbits {p : ℕ} [Fact p.Prime]\n    (μ : ZMod p → ℝ) : ℝ :=\n  (∑ a, Real.negMulLog (μ a)) / Real.log 2\n\ndef wishpool_target_prop : Prop :=\n  ∃ k : ℕ, 3 ≤ k ∧ ∀ (p : ℕ) (_hp : p.Prime),\n    letI : Fact p.Prime := ⟨_hp⟩\n    ∀ μ : ZMod p → ℝ, (∀ a, 0 ≤ μ a) → (∑ a, μ a) = 1 →\n      min (2 * GohGlibichukKonyagin.Hbits μ) (Real.logb 2 p) - 1 ≤\n        GohGlibichukKonyagin.Hbits (GohGlibichukKonyagin.sumLaw k μ)\n",
+    "state": "preparing",
+    "target_digest": "2f047286c93305f7d12003d5f62e70034e41af6a88f145a0dec27e2edb0a0513"
+  },
+  "target_id": "proposition"
+}
