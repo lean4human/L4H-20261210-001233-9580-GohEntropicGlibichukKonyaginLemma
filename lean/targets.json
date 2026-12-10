@@ -24,6 +24,30 @@
           "value": "此猜想询问在任意素数域中，固定数目的独立乘积之和能否保证熵的增长。原论文将它作为推导熵版 Bourgain–Katz–Tao 猜想（猜想 14）的途径。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint k = 3 and the prime p = 2 are included, as are the field element zero and zero-probability atoms. Equality in the bound is permitted.",
+        "correspondence": {
+          "conclusion": "The output entropy is at least the minimum of twice the input entropy and the binary logarithm of p, with one bit subtracted.",
+          "correspondence": "The normalized masses and product pushforward represent the source distributions. Lean exchanges the operands and reverses the weak comparison symbol.",
+          "definitions": "Normalized real weights on ZMod p are the finite laws. The product weights and the finite pushforward define the sum law, and Hbits computes Shannon entropy in bits.",
+          "hypotheses": "The single k is at least 3, p ranges over all primes, and every probability law on the full field is allowed. The 2k copies are mutually independent and use the common law.",
+          "reviewer": "site-review-VlxTPxqWO4pFuVEBQ2bhMk9KB9mpgsRnd-VnOFTD8Os",
+          "scope": "This is the full prime-field Conjecture 15. The implication discussed for Conjecture 14 and the real-line Conjecture 18 give the coordinates of two separate targets.",
+          "source_statement": "The frozen statement presents Goh’s Conjecture 15 in §6, PDF page 23, equation (89), with the binary logarithm convention of page 4."
+        },
+        "dependencies": "The target obtains field arithmetic, finite sums and products, and real entropy primitives from Mathlib. The citing solution separately imports a fixed TrureTuring module.",
+        "domains": "The domains are the natural witness k, the natural prime p, its field ZMod p, and the real probability weights on this finite field.",
+        "evidence": {
+          "audit_sha256": "aa27dba04eee8ac32af0bf6fb0c49bf9f62050b3696a48bb33adf5a010c654e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c787402171ae67a40e61bfb76c320fd8e1116ec5316d3826a2d84262c58f6e9"
+        },
+        "nonvacuity": "For each prime and k ≥ 3, a probability law concentrated at zero gives admissible independent copies. Uniform and nonuniform laws also fit the domain.",
+        "preparer": "site-publication-5752f7bdcce46c9abd9416b147223eb8176c9b83",
+        "reviewer": "site-review-VlxTPxqWO4pFuVEBQ2bhMk9KB9mpgsRnd-VnOFTD8Os",
+        "source_sha256": "0cfbb9d82fb8594786228ec4a8faa63215d2f50e0bd5ca3be8419b7eae5cbd61",
+        "target_digest": "2f047286c93305f7d12003d5f62e70034e41af6a88f145a0dec27e2edb0a0513"
+      },
       "source": {
         "authors": [
           "Marcel K. Goh"
@@ -34,7 +58,7 @@
         "revision": "5752f7bdcce46c9abd9416b147223eb8176c9b83",
         "sha256": "0cfbb9d82fb8594786228ec4a8faa63215d2f50e0bd5ca3be8419b7eae5cbd61"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f047286c93305f7d12003d5f62e70034e41af6a88f145a0dec27e2edb0a0513"
     }
   }
